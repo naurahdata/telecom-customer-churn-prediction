@@ -5,6 +5,7 @@ import pandas as pd
 import seaborn as sns
 
 
+
 # Définition des chemins à partir de l'emplacement du script pour que celui-ci
 # fonctionne quel que soit le répertoire depuis lequel il est lancé.
 DATA_PATH = (
@@ -13,7 +14,7 @@ DATA_PATH = (
     / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
 )
 OUTPUT_DIR = Path(__file__).resolve().parent
-FIGURES_DIR = OUTPUT_DIR / "reports" / "figures"
+FIGURES_DIR = OUTPUT_DIR / "reports" / "report_exploration" / "figures"
 REPORT_PATH = OUTPUT_DIR / "exploration.txt"
 
 
@@ -204,7 +205,7 @@ def explore(data: pd.DataFrame) -> str:
             "",
             "7. GRAPHES PRODUITS",
             "-" * 52,
-            "Les graphiques suivants ont été enregistrés dans exploration des données/reports/figures :",
+            "Les graphiques suivants ont été enregistrés dans exploration des données/reports/report_exploration/figures :",
             "- 01_repartition_churn.png : répartition globale du désabonnement.",
             "- 02_distributions_numeriques.png : distributions de tenure, MonthlyCharges et TotalCharges.",
             "- 03_anciennete_churn.png : comparaison de l'ancienneté entre les deux classes.",
@@ -232,7 +233,9 @@ def explore(data: pd.DataFrame) -> str:
         ]
     )
 
-    report = "\n".join(lines) + "\n"
+    report = "\n".join(
+        line.rstrip() for line in "\n".join(lines).split("\n")
+    ) + "\n"
 
     # Crée le dossier de sortie si nécessaire, puis génère et enregistre les résultats.
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
