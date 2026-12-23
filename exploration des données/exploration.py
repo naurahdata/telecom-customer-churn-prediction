@@ -204,7 +204,7 @@ def explore(data: pd.DataFrame) -> str:
             "",
             "7. GRAPHES PRODUITS",
             "-" * 52,
-            "Les graphiques suivants ont été enregistrés dans christ/reports/figures :",
+            "Les graphiques suivants ont été enregistrés dans exploration des données/reports/figures :",
             "- 01_repartition_churn.png : répartition globale du désabonnement.",
             "- 02_distributions_numeriques.png : distributions de tenure, MonthlyCharges et TotalCharges.",
             "- 03_anciennete_churn.png : comparaison de l'ancienneté entre les deux classes.",
