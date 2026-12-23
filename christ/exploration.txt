@@ -1,0 +1,159 @@
+EXPLORATION DES DONNÉES - TELCO CUSTOMER CHURN
+====================================================
+
+1. CHARGEMENT ET COMPRÉHENSION DU JEU DE DONNÉES
+----------------------------------------------------
+Source : C:\Users\DELL\telecom-customer-churn-prediction\data\WA_Fn-UseC_-Telco-Customer-Churn.csv
+Nombre de lignes (clients) : 7043
+Nombre de colonnes (variables) : 21
+Dimensions finales : (7043, 21)
+
+La variable cible est 'Churn'. Elle indique si un client a résilié son abonnement
+(Yes) ou si son contrat est toujours actif (No). Les autres colonnes décrivent
+l'identité, les services souscrits, le contrat, la facturation et l'ancienneté.
+
+2. DIMENSIONS ET TYPES DE VARIABLES
+----------------------------------------------------
+Types après conversion de TotalCharges en numérique :
+customerID              str
+gender                  str
+SeniorCitizen         int64
+Partner                 str
+Dependents              str
+tenure                int64
+PhoneService            str
+MultipleLines           str
+InternetService         str
+OnlineSecurity          str
+OnlineBackup            str
+DeviceProtection        str
+TechSupport             str
+StreamingTV             str
+StreamingMovies         str
+Contract                str
+PaperlessBilling        str
+PaymentMethod           str
+MonthlyCharges      float64
+TotalCharges        float64
+Churn                   str
+
+Variables numériques : 4
+SeniorCitizen, tenure, MonthlyCharges, TotalCharges
+Variables catégorielles ou textuelles : 17
+customerID, gender, Partner, Dependents, PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies, Contract, PaperlessBilling, PaymentMethod, Churn
+
+Remarque : TotalCharges était importée comme texte à cause de valeurs contenant
+des espaces. Elle est donc convertie en numérique avec une tolérance aux valeurs
+invalides, qui sont transformées en valeurs manquantes.
+
+3. VALEURS MANQUANTES ET DOUBLONS
+----------------------------------------------------
+Nombre de doublons complets : 0
+Nombre d'identifiants customerID dupliqués : 0
+
+Valeurs manquantes par colonne :
+TotalCharges    11
+
+Interprétation : les espaces présents dans TotalCharges deviennent 11 valeurs
+manquantes après conversion. Ces clients ont généralement une ancienneté de 0 mois
+et peuvent être traités comme nouveaux clients lors de la préparation des données.
+
+4. STATISTIQUES DESCRIPTIVES
+----------------------------------------------------
+Statistiques des variables numériques :
+                 count         mean          std    min     25%       50%        75%      max
+SeniorCitizen   7043.0     0.162147     0.368612   0.00    0.00     0.000     0.0000     1.00
+tenure          7043.0    32.371149    24.559481   0.00    9.00    29.000    55.0000    72.00
+MonthlyCharges  7043.0    64.761692    30.090047  18.25   35.50    70.350    89.8500   118.75
+TotalCharges    7032.0  2283.300441  2266.771362  18.80  401.45  1397.475  3794.7375  8684.80
+
+Statistiques des variables catégorielles :
+                 count unique               top  freq
+customerID        7043   7043        7590-VHVEG     1
+gender            7043      2              Male  3555
+Partner           7043      2                No  3641
+Dependents        7043      2                No  4933
+PhoneService      7043      2               Yes  6361
+MultipleLines     7043      3                No  3390
+InternetService   7043      3       Fiber optic  3096
+OnlineSecurity    7043      3                No  3498
+OnlineBackup      7043      3                No  3088
+DeviceProtection  7043      3                No  3095
+TechSupport       7043      3                No  3473
+StreamingTV       7043      3                No  2810
+StreamingMovies   7043      3                No  2785
+Contract          7043      3    Month-to-month  3875
+PaperlessBilling  7043      2               Yes  4171
+PaymentMethod     7043      4  Electronic check  2365
+Churn             7043      2                No  5174
+
+5. RÉPARTITION DU DÉSABONNEMENT
+----------------------------------------------------
+Effectifs :
+Churn
+No     5174
+Yes    1869
+
+Pourcentages :
+Churn
+No     73.46 %
+Yes    26.54 %
+
+Interprétation :
+La classe Churn=No représente 73.46 % des clients, contre 26.54 % pour Churn=Yes.
+Le jeu de données est déséquilibré : il contient nettement plus de clients restants
+que de clients ayant résilié. Cette asymétrie devra être prise en compte lors
+du choix des métriques et de l'entraînement des modèles.
+
+6. ANALYSE CROISÉE ET INTERPRÉTATION
+----------------------------------------------------
+
+Taux de désabonnement selon Contract :
+                Taux de Churn (%)
+Contract                         
+Month-to-month              42.71
+One year                    11.27
+Two year                     2.83
+
+Taux de désabonnement selon PaymentMethod :
+                           Taux de Churn (%)
+PaymentMethod                               
+Electronic check                       45.29
+Mailed check                           19.11
+Bank transfer (automatic)              16.71
+Credit card (automatic)                15.24
+
+Taux de désabonnement selon InternetService :
+                 Taux de Churn (%)
+InternetService                   
+Fiber optic                  41.89
+DSL                          18.96
+No                            7.40
+
+7. GRAPHES PRODUITS
+----------------------------------------------------
+Les graphiques suivants ont été enregistrés dans christ/reports/figures :
+- 01_repartition_churn.png : répartition globale du désabonnement.
+- 02_distributions_numeriques.png : distributions de tenure, MonthlyCharges et TotalCharges.
+- 03_anciennete_churn.png : comparaison de l'ancienneté entre les deux classes.
+- 04_contract_churn.png : désabonnement selon le type de contrat.
+- 05_payment_churn.png : désabonnement selon le moyen de paiement.
+- 06_internet_churn.png : désabonnement selon le service Internet.
+- 07_correlation.png : matrice de corrélation des variables numériques.
+
+8. INTERPRÉTATION GÉNÉRALE
+----------------------------------------------------
+- Le désabonnement est moins élevé chez les clients ayant un contrat à plus longue durée.
+- Les clients récemment arrivés présentent souvent un risque de départ plus élevé.
+- Les charges mensuelles élevées semblent associées à une plus forte probabilité de départ.
+- Les méthodes de paiement et le type de service Internet sont aussi liés à des taux
+  de désabonnement différents.
+- Les corrélations seules ne permettent pas d'établir une causalité : elles servent
+  à identifier des pistes à confirmer avec des modèles prédictifs.
+
+CONCLUSION
+----------------------------------------------------
+Le jeu contient 7043 clients et 21 variables. Le désabonnement concerne environ
+26,54 % des clients. Les principales variables à surveiller pour la modélisation
+sont l'ancienneté, les charges mensuelles, le type de contrat, le moyen de paiement
+et les services Internet souscrits.
