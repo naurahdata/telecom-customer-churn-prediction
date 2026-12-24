@@ -19,7 +19,7 @@ MODEL_PATH = MODEL_DIR / "churn_model.joblib"
 
 # Chemins des rapports
 REPORTS_DIR = ROOT / "reports"
-FIGURES_DIR = REPORTS_DIR / "figures"
+FIGURES_DIR = REPORTS_DIR / "rapports_exploration" / "figures"
 
 # Application Streamlit
 APP_DIR = ROOT / "app"
