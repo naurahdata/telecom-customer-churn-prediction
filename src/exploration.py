@@ -12,7 +12,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = PROJECT_DIR / "data" / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
 REPORTS_DIR = PROJECT_DIR / "reports"
 FIGURES_DIR = REPORTS_DIR / "rapports_exploration" / "figures"
-REPORT_PATH = REPORTS_DIR / "exploration.txt"
+REPORT_PATH = FIGURES_DIR / "exploration.txt"
 
 
 def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
