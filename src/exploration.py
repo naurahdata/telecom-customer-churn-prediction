@@ -8,14 +8,11 @@ import seaborn as sns
 
 # Définition des chemins à partir de l'emplacement du script pour que celui-ci
 # fonctionne quel que soit le répertoire depuis lequel il est lancé.
-DATA_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
-)
-OUTPUT_DIR = Path(__file__).resolve().parent
-FIGURES_DIR = OUTPUT_DIR / "reports" / "report_exploration" / "figures"
-REPORT_PATH = OUTPUT_DIR / "exploration.txt"
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = PROJECT_DIR / "data" / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+REPORTS_DIR = PROJECT_DIR / "reports"
+FIGURES_DIR = REPORTS_DIR / "rapports_exploration" / "figures"
+REPORT_PATH = FIGURES_DIR / "exploration.txt"
 
 
 def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
@@ -205,7 +202,7 @@ def explore(data: pd.DataFrame) -> str:
             "",
             "7. GRAPHES PRODUITS",
             "-" * 52,
-            "Les graphiques suivants ont été enregistrés dans exploration des données/reports/report_exploration/figures :",
+            "Les graphiques suivants ont été enregistrés dans reports/rapports_exploration/figures :",
             "- 01_repartition_churn.png : répartition globale du désabonnement.",
             "- 02_distributions_numeriques.png : distributions de tenure, MonthlyCharges et TotalCharges.",
             "- 03_anciennete_churn.png : comparaison de l'ancienneté entre les deux classes.",

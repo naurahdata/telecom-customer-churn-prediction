@@ -110,14 +110,14 @@ du choix des métriques et de l'entraînement des modèles.
 
 Taux de désabonnement selon Contract :
                 Taux de Churn (%)
-Contract                         
+Contract
 Month-to-month              42.71
 One year                    11.27
 Two year                     2.83
 
 Taux de désabonnement selon PaymentMethod :
                            Taux de Churn (%)
-PaymentMethod                               
+PaymentMethod
 Electronic check                       45.29
 Mailed check                           19.11
 Bank transfer (automatic)              16.71
@@ -125,14 +125,14 @@ Credit card (automatic)                15.24
 
 Taux de désabonnement selon InternetService :
                  Taux de Churn (%)
-InternetService                   
+InternetService
 Fiber optic                  41.89
 DSL                          18.96
 No                            7.40
 
 7. GRAPHES PRODUITS
 ----------------------------------------------------
-Les graphiques suivants ont été enregistrés dans exploration des données/reports/figures :
+Les graphiques suivants ont été enregistrés dans reports/rapports_exploration/figures :
 - 01_repartition_churn.png : répartition globale du désabonnement.
 - 02_distributions_numeriques.png : distributions de tenure, MonthlyCharges et TotalCharges.
 - 03_anciennete_churn.png : comparaison de l'ancienneté entre les deux classes.
