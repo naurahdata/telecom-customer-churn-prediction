@@ -4,15 +4,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
+from config import DATA_PATH, FIGURES_DIR, REPORTS_DIR, ROOT
 
 
-# Définition des chemins à partir de l'emplacement du script pour que celui-ci
-# fonctionne quel que soit le répertoire depuis lequel il est lancé.
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = PROJECT_DIR / "data" / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
-REPORTS_DIR = PROJECT_DIR / "reports"
-FIGURES_DIR = REPORTS_DIR / "rapports_exploration" / "figures"
-REPORT_PATH = FIGURES_DIR / "exploration.txt"
+REPORT_PATH = REPORTS_DIR / "exploration.txt"
 
 
 def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
@@ -202,7 +197,7 @@ def explore(data: pd.DataFrame) -> str:
             "",
             "7. GRAPHES PRODUITS",
             "-" * 52,
-            "Les graphiques suivants ont été enregistrés dans reports/rapports_exploration/figures :",
+            f"Les graphiques suivants ont été enregistrés dans {FIGURES_DIR.relative_to(ROOT)} :",
             "- 01_repartition_churn.png : répartition globale du désabonnement.",
             "- 02_distributions_numeriques.png : distributions de tenure, MonthlyCharges et TotalCharges.",
             "- 03_anciennete_churn.png : comparaison de l'ancienneté entre les deux classes.",
