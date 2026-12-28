@@ -1,0 +1,25 @@
+{
+    "date_execution": "2026-12-28T13:19:54",
+    "dataset": "C:\\Users\\naura\\Documents\\DeepGroupe3\\telecom-customer-churn-prediction\\data\\WA_Fn-UseC_-Telco-Customer-Churn.csv",
+    "target": "Churn",
+    "test_size": 0.2,
+    "random_state": 42,
+    "nombre_observations": 7043,
+    "nombre_variables": 19,
+    "metriques": {
+        "Régression logistique": {
+            "accuracy": 0.7381121362668559,
+            "precision": 0.504302925989673,
+            "recall": 0.7834224598930482,
+            "f1_score": 0.6136125654450262,
+            "roc_auc": 0.8412978893797307
+        },
+        "Random Forest": {
+            "accuracy": 0.765791341376863,
+            "precision": 0.5521327014218009,
+            "recall": 0.6229946524064172,
+            "f1_score": 0.585427135678392,
+            "roc_auc": 0.8217585057738509
+        }
+    }
+}
